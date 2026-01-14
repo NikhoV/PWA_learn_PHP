@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guida Installazione CodeLearn</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #0f0f1e 0%, #1a1a2e 100%);
+            color: #e4e4e7;
+            padding: 2rem;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: rgba(26, 26, 46, 0.8);
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+        }
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #00d4ff, #7c3aed);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        h2 {
+            color: #00d4ff;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            font-size: 1.8rem;
+        }
+        h3 {
+            color: #7c3aed;
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        .intro {
+            background: rgba(0, 212, 255, 0.1);
+            border-left: 4px solid #00d4ff;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            margin-bottom: 2rem;
+        }
+        .step {
+            background: rgba(124, 58, 237, 0.1);
+            border-left: 4px solid #7c3aed;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 0.5rem;
+        }
+        .step-number {
+            display: inline-block;
+            background: #7c3aed;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            font-weight: bold;
+            margin-right: 0.5rem;
+        }
+        code {
+            background: rgba(0, 212, 255, 0.2);
+            padding: 0.2rem 0.5rem;
+            border-radius: 0.25rem;
+            font-family: 'Courier New', monospace;
+            color: #00d4ff;
+        }
+        .button {
+            display: inline-block;
+            background: linear-gradient(135deg, #00d4ff, #7c3aed);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 0.5rem;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 1rem 0.5rem 1rem 0;
+            transition: transform 0.2s;
+        }
+        .button:hover {
+            transform: translateY(-2px);
+        }
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+        .feature-card {
+            background: rgba(16, 21, 62, 0.5);
+            padding: 1rem;
+            border-radius: 0.5rem;
+            border: 2px solid rgba(0, 212, 255, 0.2);
+        }
+        .emoji {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        ul {
+            margin-left: 2rem;
+            margin-top: 0.5rem;
+        }
+        li {
+            margin: 0.5rem 0;
+        }
+        .warning {
+            background: rgba(245, 158, 11, 0.1);
+            border-left: 4px solid #f59e0b;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 0.5rem;
+        }
+        .success {
+            background: rgba(16, 185, 129, 0.1);
+            border-left: 4px solid #10b981;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 0.5rem;
+        }
+        footer {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #a1a1aa;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📱 CodeLearn PWA</h1>
+        <h2>Guida Completa all'Installazione</h2>
+        
+        <div class="intro">
+            <p><strong>🎉 Congratulazioni!</strong> Hai scaricato la tua app educativa personale per imparare programmazione.</p>
+            <p>Segui questa guida per pubblicarla online e installarla sul tuo telefono in pochi minuti!</p>
+        </div>
+
+        <div class="feature-grid">
+            <div class="feature-card">
+                <div class="emoji">🐘</div>
+                <strong>PHP Completo</strong>
+                <p>Lezioni ed esercizi</p>
+            </div>
+            <div class="feature-card">
+                <div class="emoji">🌙</div>
+                <strong>Dark Mode</strong>
+                <p>Design minimalista</p>
+            </div>
+            <div class="feature-card">
+                <div class="emoji">📴</div>
+                <strong>Funziona Offline</strong>
+                <p>Studia ovunque</p>
+            </div>
+            <div class="feature-card">
+                <div class="emoji">📊</div>
+                <strong>Progressi</strong>
+                <p>Traccia l'apprendimento</p>
+            </div>
+        </div>
+
+        <h2>🚀 Metodo 1: GitHub Pages (Consigliato)</h2>
+        
+        <div class="step">
+            <span class="step-number">1</span>
+            <strong>Estrai i file ZIP</strong>
+            <p>Decomprimi il file <code>pwa-learn.zip</code> sul tuo computer</p>
+        </div>
+
+        <div class="step">
+            <span class="step-number">2</span>
+            <strong>Crea un account GitHub</strong>
+            <p>Se non ce l'hai già, vai su <a href="https://github.com" target="_blank" style="color: #00d4ff;">github.com</a> e registrati gratuitamente</p>
+        </div>
+
+        <div class="step">
+            <span class="step-number">3</span>
+            <strong>Crea un nuovo repository</strong>
+            <ul>
+                <li>Clicca sul pulsante verde "New" o "New repository"</li>
+                <li>Nome repository: <code>codelearn-app</code></li>
+                <li>Seleziona "Public"</li>
+                <li>NON aggiungere README, .gitignore o licenza</li>
+                <li>Clicca "Create repository"</li>
+            </ul>
+        </div>
+
+        <div class="step">
+            <span class="step-number">4</span>
+            <strong>Carica i file</strong>
+            <ul>
+                <li>Clicca su "uploading an existing file"</li>
+                <li>Trascina TUTTI i file dalla cartella estratta</li>
+                <li>Scrivi un messaggio tipo "Initial commit"</li>
+                <li>Clicca "Commit changes"</li>
+            </ul>
+        </div>
+
+        <div class="step">
+            <span class="step-number">5</span>
+            <strong>Abilita GitHub Pages</strong>
+            <ul>
+                <li>Vai su "Settings" (Impostazioni) del repository</li>
+                <li>Nel menu laterale, clicca "Pages"</li>
+                <li>Sotto "Source", seleziona "main" branch</li>
+                <li>Clicca "Save"</li>
+                <li>Attendi 1-2 minuti</li>
+            </ul>
+        </div>
+
+        <div class="success">
+            <strong>✅ Fatto!</strong> La tua app sarà disponibile all'URL:<br>
+            <code>https://tuousername.github.io/codelearn-app/</code>
+        </div>
+
+        <h2>🌐 Metodo 2: Netlify (Più Veloce)</h2>
+
+        <div class="step">
+            <span class="step-number">1</span>
+            <strong>Vai su Netlify Drop</strong>
+            <p>Apri <a href="https://app.netlify.com/drop" target="_blank" style="color: #00d4ff;">app.netlify.com/drop</a> nel browser</p>
+        </div>
+
+        <div class="step">
+            <span class="step-number">2</span>
+            <strong>Trascina la cartella</strong>
+            <p>Trascina l'intera cartella <code>pwa-learn</code> nella pagina</p>
+        </div>
+
+        <div class="step">
+            <span class="step-number">3</span>
+            <strong>Attendi il deploy</strong>
+            <p>Netlify caricherà i file e ti darà un URL tipo <code>random-name.netlify.app</code></p>
+        </div>
+
+        <div class="success">
+            <strong>✅ Fatto!</strong> Copia l'URL e aprilo sul tuo telefono!
+        </div>
+
+        <h2>📲 Installazione sul Telefono</h2>
+
+        <h3>iPhone/iPad (Safari)</h3>
+        <div class="step">
+            <ol>
+                <li>Apri l'URL dell'app in Safari</li>
+                <li>Tocca l'icona di condivisione <strong>⎗</strong> (in basso al centro)</li>
+                <li>Scorri e tocca <strong>"Aggiungi a Home"</strong></li>
+                <li>Conferma il nome "CodeLearn"</li>
+                <li>Tocca <strong>"Aggiungi"</strong></li>
+            </ol>
+        </div>
+        <div class="success">L'icona apparirà sulla schermata home come un'app normale! 🎉</div>
+
+        <h3>Android (Chrome)</h3>
+        <div class="step">
+            <ol>
+                <li>Apri l'URL dell'app in Chrome</li>
+                <li>Tocca i tre puntini <strong>⋮</strong> in alto a destra</li>
+                <li>Seleziona <strong>"Aggiungi a schermata Home"</strong> o <strong>"Installa app"</strong></li>
+                <li>Conferma il nome</li>
+                <li>L'app verrà installata</li>
+            </ol>
+        </div>
+        <div class="success">Troverai l'app nel drawer delle applicazioni! 🎉</div>
+
+        <h2>🎓 Come Usare l'App</h2>
+
+        <div class="step">
+            <strong>📚 Studiare le Lezioni</strong>
+            <p>Clicca sulla card PHP → Scegli un argomento → Leggi il contenuto → Naviga con i pulsanti</p>
+        </div>
+
+        <div class="step">
+            <strong>✍️ Fare gli Esercizi</strong>
+            <p>Vai su "Esercizi Pratici" → Rispondi alle domande → Clicca "Verifica" → Leggi il feedback</p>
+        </div>
+
+        <div class="step">
+            <strong>📊 Monitorare i Progressi</strong>
+            <p>Tocca l'icona Stats in basso → Visualizza statistiche e streak</p>
+        </div>
+
+        <h2>✏️ Personalizzazione</h2>
+
+        <div class="warning">
+            <strong>💡 Vuoi aggiungere contenuti?</strong>
+            <p>Modifica il file <code>data.js</code> per aggiungere nuove lezioni ed esercizi!</p>
+            <p>Leggi il README.md per istruzioni dettagliate.</p>
+        </div>
+
+        <h2>🐛 Problemi Comuni</h2>
+
+        <div class="step">
+            <strong>L'app non si installa</strong>
+            <ul>
+                <li>Usa Safari su iOS o Chrome su Android</li>
+                <li>Verifica che l'URL sia corretto</li>
+                <li>Ricarica la pagina (pull down to refresh)</li>
+            </ul>
+        </div>
+
+        <div class="step">
+            <strong>Non funziona offline</strong>
+            <ul>
+                <li>Apri l'app online almeno una volta</li>
+                <li>Attendi qualche secondo per il caricamento completo</li>
+                <li>Chiudi e riapri l'app</li>
+            </ul>
+        </div>
+
+        <div class="step">
+            <strong>I progressi non si salvano</strong>
+            <ul>
+                <li>Non usare modalità incognito/navigazione privata</li>
+                <li>Assicurati che il browser abbia permessi per i dati locali</li>
+                <li>Verifica di avere spazio disponibile sul dispositivo</li>
+            </ul>
+        </div>
+
+        <h2>🎯 Consigli per Studiare</h2>
+
+        <div class="feature-grid">
+            <div class="feature-card">
+                📅 Studia ogni giorno per mantenere lo streak
+            </div>
+            <div class="feature-card">
+                🔄 Ripeti gli esercizi sbagliati
+            </div>
+            <div class="feature-card">
+                📝 Prendi appunti su carta
+            </div>
+            <div class="feature-card">
+                💻 Prova a scrivere codice vero
+            </div>
+        </div>
+
+        <div class="success">
+            <strong>🚀 Tutto Pronto!</strong>
+            <p>Hai ora un'app di apprendimento sempre con te, funzionante offline e completamente gratuita!</p>
+            <p><strong>Buono studio! 🎓✨</strong></p>
+        </div>
+
+        <footer>
+            <p><strong>CodeLearn PWA v1.0</strong></p>
+            <p>Un'app educativa personale per imparare programmazione</p>
+            <p>📱 Installabile • 📴 Offline • 🆓 Gratuita • 🎨 Personalizzabile</p>
+        </footer>
+    </div>
+</body>
+</html>

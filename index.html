@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#1a1a2e">
+    <meta name="description" content="App personale per l'apprendimento di linguaggi di programmazione">
+    
+    <title>CodeLearn - La tua App di Studio</title>
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+    
+    <!-- iOS Support -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="CodeLearn">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="icon-192.png">
+</head>
+<body>
+    <!-- Header -->
+    <header class="app-header">
+        <button id="backBtn" class="btn-icon" style="display: none;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M19 12H5M12 19l-7-7 7-7"/>
+            </svg>
+        </button>
+        <h1 class="app-title">CodeLearn</h1>
+        <button id="statsBtn" class="btn-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 3v18h18M7 16l4-4 4 4 6-6"/>
+            </svg>
+        </button>
+    </header>
+
+    <!-- Main Container -->
+    <main class="container" id="mainContent">
+        
+        <!-- Home View -->
+        <div id="homeView" class="view active">
+            <section class="welcome-section">
+                <h2>Benvenuto! 👋</h2>
+                <p>Scegli un linguaggio per iniziare ad imparare</p>
+            </section>
+
+            <section class="languages-grid">
+                <div class="language-card" data-lang="php">
+                    <div class="language-icon">🐘</div>
+                    <h3>PHP</h3>
+                    <p>Fondamenti del linguaggio server-side</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressPhp"></div>
+                    </div>
+                    <span class="progress-text" id="progressTextPhp">0% completato</span>
+                </div>
+
+                <div class="language-card disabled">
+                    <div class="language-icon">🗄️</div>
+                    <h3>MySQL</h3>
+                    <p>Prossimamente...</p>
+                    <div class="coming-soon-badge">In arrivo</div>
+                </div>
+
+                <div class="language-card disabled">
+                    <div class="language-icon">📘</div>
+                    <h3>TypeScript</h3>
+                    <p>Prossimamente...</p>
+                    <div class="coming-soon-badge">In arrivo</div>
+                </div>
+
+                <div class="language-card disabled">
+                    <div class="language-icon">🦀</div>
+                    <h3>Rust</h3>
+                    <p>Prossimamente...</p>
+                    <div class="coming-soon-badge">In arrivo</div>
+                </div>
+
+                <div class="language-card disabled">
+                    <div class="language-icon">⚛️</div>
+                    <h3>React</h3>
+                    <p>Prossimamente...</p>
+                    <div class="coming-soon-badge">In arrivo</div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Language Topics View -->
+        <div id="topicsView" class="view">
+            <section class="topics-header">
+                <h2 id="topicsTitle">Argomenti PHP</h2>
+                <p id="topicsSubtitle">Seleziona un argomento per iniziare</p>
+            </section>
+
+            <section id="topicsList" class="topics-list">
+                <!-- Topics will be loaded dynamically -->
+            </section>
+        </div>
+
+        <!-- Lesson View -->
+        <div id="lessonView" class="view">
+            <div class="lesson-header">
+                <h2 id="lessonTitle"></h2>
+                <span class="lesson-type-badge" id="lessonType"></span>
+            </div>
+
+            <div id="lessonContent" class="lesson-content">
+                <!-- Lesson content will be loaded dynamically -->
+            </div>
+
+            <div class="lesson-nav">
+                <button id="prevLessonBtn" class="btn btn-secondary">← Precedente</button>
+                <button id="nextLessonBtn" class="btn btn-primary">Successiva →</button>
+            </div>
+        </div>
+
+        <!-- Exercise View -->
+        <div id="exerciseView" class="view">
+            <div class="exercise-header">
+                <h2 id="exerciseTitle"></h2>
+                <div class="exercise-progress">
+                    <span id="exerciseCounter">1 di 5</span>
+                </div>
+            </div>
+
+            <div id="exerciseContent" class="exercise-content">
+                <!-- Exercise content will be loaded dynamically -->
+            </div>
+
+            <div class="exercise-actions">
+                <button id="checkAnswerBtn" class="btn btn-primary btn-block">Verifica Risposta</button>
+                <button id="nextExerciseBtn" class="btn btn-primary btn-block" style="display: none;">Prossimo Esercizio</button>
+                <button id="finishExercisesBtn" class="btn btn-success btn-block" style="display: none;">Completa ✓</button>
+            </div>
+
+            <div id="feedbackBox" class="feedback-box" style="display: none;"></div>
+        </div>
+
+        <!-- Stats View -->
+        <div id="statsView" class="view">
+            <section class="stats-header">
+                <h2>Le tue Statistiche 📊</h2>
+                <p>Monitora i tuoi progressi</p>
+            </section>
+
+            <section class="stats-cards">
+                <div class="stat-card">
+                    <div class="stat-icon">🎯</div>
+                    <div class="stat-value" id="totalExercises">0</div>
+                    <div class="stat-label">Esercizi Completati</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">✅</div>
+                    <div class="stat-value" id="correctAnswers">0</div>
+                    <div class="stat-label">Risposte Corrette</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">📚</div>
+                    <div class="stat-value" id="lessonsCompleted">0</div>
+                    <div class="stat-label">Lezioni Completate</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">🔥</div>
+                    <div class="stat-value" id="streakDays">0</div>
+                    <div class="stat-label">Giorni Consecutivi</div>
+                </div>
+            </section>
+
+            <section class="stats-details">
+                <h3>Dettagli per Linguaggio</h3>
+                <div id="languageStats"></div>
+            </section>
+
+            <button id="resetStatsBtn" class="btn btn-danger" style="margin-top: 2rem;">Reset Statistiche</button>
+        </div>
+
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+        <button class="nav-item active" data-view="home">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                <polyline points="9 22 9 12 15 12 15 22"/>
+            </svg>
+            <span>Home</span>
+        </button>
+        
+        <button class="nav-item" data-view="topics">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+            </svg>
+            <span>Lezioni</span>
+        </button>
+        
+        <button class="nav-item" data-view="stats">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 3v18h18"/>
+                <path d="M18 17V9M13 17V5M8 17v-3"/>
+            </svg>
+            <span>Stats</span>
+        </button>
+    </nav>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <!-- Install Prompt -->
+    <div id="installPrompt" class="install-prompt" style="display: none;">
+        <div class="install-content">
+            <h3>📱 Installa l'App</h3>
+            <p>Aggiungi CodeLearn alla schermata home per un accesso rapido!</p>
+            <div class="install-actions">
+                <button id="installBtn" class="btn btn-primary">Installa</button>
+                <button id="dismissInstallBtn" class="btn btn-secondary">Dopo</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+    <script>
+        // Register Service Worker
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js')
+                    .then(reg => console.log('Service Worker registrato'))
+                    .catch(err => console.log('Service Worker errore:', err));
+            });
+        }
+    </script>
+</body>
+</html>
